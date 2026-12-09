@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如果我学了心理学</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: #f6f7f5;
+      background-image: radial-gradient(#d6d3d1 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1c1917;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button { font-family: inherit; font-size: 100%; background: transparent; padding: 0; cursor: pointer; color: inherit; }
+    button:disabled { cursor: not-allowed; }
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .top-0 { top: 0; }
+    .inset-0 { inset: 0; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .w-full { width: 100%; }
+    .w-12 { width: 3rem; }
+    .h-12 { height: 3rem; }
+    .w-5 { width: 1.25rem; }
+    .h-5 { height: 1.25rem; }
+    .min-w-0 { min-width: 0; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-h-56 { max-height: 14rem; }
+    .max-h-\[85vh\] { max-height: 85vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-\[15px\] { font-size: 15px; line-height: 1.68; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.65; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(28, 25, 23, 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(28, 25, 23, 0.08), 0 2px 4px -2px rgba(28, 25, 23, 0.05); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(28, 25, 23, 0.14); }
+    .backdrop-blur { backdrop-filter: blur(8px); }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); }
+    .opacity-65 { opacity: 0.65; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: all 0.15s ease; }
+
+    /* Palette: Warm Teal & Deep Slate */
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+    .bg-stone-50 { background-color: #fafaf9; }
+    .bg-stone-100 { background-color: #f5f5f4; }
+    .bg-stone-200 { background-color: #e7e5e4; }
+    .bg-stone-900 { background-color: #1c1917; }
+    .bg-stone-900\/50 { background-color: rgba(28, 25, 23, 0.5); }
+    .bg-teal-50 { background-color: #f0fdfa; }
+    .bg-teal-100 { background-color: #ccfbf1; }
+    .bg-teal-600 { background-color: #0d9488; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-100 { background-color: #ffe4e6; }
+    .bg-rose-600 { background-color: #e11d48; }
+    .bg-gradient-to-r { background-image: linear-gradient(to right, #0f766e, #1e293b); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #f0fdfa, #ffffff, #fffbeb); }
+
+    .text-white { color: #ffffff; }
+    .text-stone-400 { color: #a8a29e; }
+    .text-stone-500 { color: #78716c; }
+    .text-stone-600 { color: #57534e; }
+    .text-stone-700 { color: #44403c; }
+    .text-stone-800 { color: #292524; }
+    .text-stone-900 { color: #1c1917; }
+    .text-teal-100 { color: #ccfbf1; }
+    .text-teal-200 { color: #99f6e4; }
+    .text-teal-600 { color: #0d9488; }
+    .text-teal-700 { color: #0f766e; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-amber-700 { color: #b45309; }
+    .text-rose-700 { color: #be123c; }
+
+    .border-stone-100 { border-color: #f5f5f4; }
+    .border-stone-200 { border-color: #e7e5e4; }
+    .border-teal-100 { border-color: #ccfbf1; }
+    .border-teal-200 { border-color: #99f6e4; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-rose-200 { border-color: #fecdd3; }
+
+    .hover\:bg-stone-50:hover { background-color: #fafaf9; }
+    .hover\:bg-stone-100:hover { background-color: #f5f5f4; }
+    .hover\:bg-stone-800:hover { background-color: #292524; }
+    .hover\:bg-teal-50:hover { background-color: #f0fdfa; }
+    .hover\:bg-teal-100:hover { background-color: #ccfbf1; }
+    .hover\:bg-teal-700:hover { background-color: #0f766e; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+    .hover\:bg-rose-700:hover { background-color: #be123c; }
+    .hover\:border-teal-500:hover { border-color: #14b8a6; }
+
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:w-auto { width: auto; }
+      .sm\:p-7 { padding: 1.75rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+
+    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .choice-btn { transition: all 0.16s ease; }
+    .choice-btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top HUD -->
+  <header id="top-bar" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm hidden">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="hud-char" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 shrink-0"></span>
+        <span id="hud-stage" class="text-xs font-medium px-2 py-0.5 rounded bg-stone-100 text-stone-700 shrink-0"></span>
+        <span id="hud-meta" class="text-xs text-stone-500 truncate hidden sm:inline"></span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-history" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-50 transition">查看经历</button>
+        <button id="btn-undo" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-50 transition disabled:opacity-40">返回上一步</button>
+        <button id="btn-restart" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 transition">重新开始</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+    <div id="game-root" class="w-full fade-in"></div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-stone-200 w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
+        <h3 id="modal-title" class="text-base font-bold text-stone-900">我的经历与关键节点</h3>
+        <button id="modal-close" type="button" class="p-1.5 rounded-lg text-stone-400 hover:bg-stone-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Confirm -->
+  <div id="confirm-overlay" class="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-stone-200 w-full max-w-sm p-5 space-y-4">
+      <h3 id="confirm-title" class="text-base font-bold text-stone-900">确认操作</h3>
+      <p id="confirm-msg" class="text-sm text-stone-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="confirm-cancel" type="button" class="px-4 py-2 text-xs font-medium rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-50">取消</button>
+        <button id="confirm-ok" type="button" class="px-4 py-2 text-xs font-medium rounded-lg bg-rose-600 text-white hover:bg-rose-700">确定</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'psych_life_sim_v1';
+
+  const CHARACTERS = {
+    P1: {
+      id: 'P1',
+      name: '顾清',
+      familyLabel: '普通工薪家庭',
+      tagline: '浙江县城打工/小生意家庭，英语中等、统计逻辑较好',
+      hardware: '家里能供完四年本科，但毕业后无法长期无收入兜底；自费出国或脱产三年攒督导都会面临真实房租压力。',
+      trait: '可凭本科统计与编程底子抢占企业技术岗，或在低薪期靠兼职硬扛。',
+      avatarBg: '#f0fdfa',
+      avatarStroke: '#0d9488'
+    },
+    P2: {
+      id: 'P2',
+      name: '周予安',
+      familyLabel: '经济宽裕家庭',
+      tagline: '省会经商家庭，英语口语与阅读较好',
+      hardware: '家里能兜底 50–80 万留学预算，或支持毕业后两三年自费做心理督导与个人体验，不必一毕业就为房租妥协。',
+      trait: '高中与大学阶段可直接开启自费出国留学通道，咨询路线抗风险能力更强。',
+      avatarBg: '#fffbeb',
+      avatarStroke: '#d97706'
+    },
+    P3: {
+      id: 'P3',
+      name: '林知意',
+      familyLabel: '体制内/教育家庭',
+      tagline: '父母为当地中学教师或公务员，家庭看重稳定与编制',
+      hardware: '家里能提供本地住房和备考一年的生活兜底，但对高风险创业、长期北漂或自费出国不太理解。',
+      trait: '考编、进学校或司法/社区心理岗位时拥有信息与生活兜底优势。',
+      avatarBg: '#f5f5f4',
+      avatarStroke: '#44403c'
+    }
+  };
+
+  const UNIVERSITIES = [
+    { id: 'top_sci', name: '顶尖综合大学心理系（模拟）', major: '心理学（理学）', refScore: 658, city: '上海/杭州', needPhysics: true },
+    { id: 'zj_normal', name: '浙江重点师范院校（模拟）', major: '应用心理学', refScore: 611, city: '杭州/金华', needPhysics: false },
+    { id: 'app_uni', name: '省内应用型高校心理学院（模拟）', major: '应用心理学', refScore: 540, city: '宁波/温州', needPhysics: false }
+  ];
+
+  const CORE_COURSES = [
+    '普通心理学', '实验心理学', '心理统计学', '心理测量学',
+    '生理心理学', '发展心理学', '社会心理学', '变态心理学'
+  ];
+
+  function createInitialState() {
+    return {
+      character: null,
+      age: 16,
+      stage: '序章',
+      hasPhysics: false,
+      intlTrack: false,
+      studyMode: '',
+      hasResearchProj: false,
+      gaokaoScore: null,
+      university: '',
+      uniId: '',
+      uniFocus: '', // 'ux' | 'clinical' | 'counsel' | 'teach' | 'abroad' | 'parttime'
+      internship: '',
+      hasUxOffer: false,
+      hasClinicalExp: false,
+      hasCounselHours: false,
+      hasTeachPrep: false,
+      hasAbroadReady: false,
+      degree: '高中在读',
+      isAbroadGrad: false,
+      city: '浙江',
+      cityTier: 'local',
+      company: '',
+      role: '',
+      contract: '',
+      targetCorpRoute: 'ux',
+      ending: null,
+      logs: []
+    };
+  }
+
+  function cloneState(s) {
+    return JSON.parse(JSON.stringify(s));
+  }
+
+  function addLog(s, label, detail) {
+    s.logs.push({ label: `${s.age}岁 · ${label}`, detail });
+  }
+
+  function canAffordAbroad(s) {
+    return s.character === 'P2' || (s.intlTrack && s.gaokaoScore >= 645);
+  }
+
+  // ==================== NODES ====================
+  const NODES = {
+    S1: {
+      stage: '16岁 · 高一选科',
+      title: '高一选科与家庭条件盘点',
+      sceneType: 'default',
+      text: (s) => `今年你 16 岁，刚上高一。${CHARACTERS[s.character].hardware}\n\n填报浙江选科表时，你打算怎么组合自己的三门选考科目？`,
+      choices: (s) => [
+        {
+          id: 'S1_PHY',
+          text: '物理 ＋ 化学 ＋ 生物（全理科，保留脑科学、人因工程与顶尖心理系资格）',
+          resultText: () => '你选择了全理科组合，为后续所有偏实验、统计和神经科学的心理学方向留足了门路。',
+          effect: (st) => {
+            st.hasPhysics = true;
+            st.age = 17;
+            st.stage = '17岁 · 高二';
+            addLog(st, '高中选科', '物理＋化学＋生物');
+          },
+          nextNode: () => 'S2'
+        },
+        {
+          id: 'S1_LIB',
+          text: '历史 ＋ 政治 ＋ 生物/地理（偏文组合，聚焦教育、咨询与社会心理）',
+          resultText: () => '你选了偏文组合，后续部分限选物理的顶尖理工类心理系及脑机接口实验方向将不再对你开放。',
+          effect: (st) => {
+            st.hasPhysics = false;
+            st.age = 17;
+            st.stage = '17岁 · 高二';
+            addLog(st, '高中选科', '偏文组合（无物理）');
+          },
+          nextNode: () => 'S2'
+        },
+        {
+          id: 'S1_INTL',
+          text: '走国际课程/强化英语赛道，提前为出国读心理学铺路',
+          condition: (st) => st.character === 'P2' || st.character === 'P1',
+          lockReason: () => '体制内家庭（林知意）父母坚决反对高中就转入出国赛道',
+          resultText: () => st.character === 'P2'
+            ? '家里直接帮你报了托福与海外心理夏校预备班，出国通道提前打开。'
+            : '虽然家里预算有限，你决定拼一把高额奖学金或中外合作项目，先把英语底子拉满。',
+          effect: (st) => {
+            st.intlTrack = true;
+            st.hasPhysics = true;
+            st.age = 17;
+            st.stage = '17岁 · 高二';
+            addLog(st, '高中路线', '国际英语与留学准备赛道');
+          },
+          nextNode: () => 'S2'
+        },
+        {
+          id: 'S1_QUIT',
+          text: '觉得心理学就业门槛太模糊，干脆改报其他专业',
+          resultText: () => '你在高一就果断转向了其他学科赛道。',
+          effect: (st) => {
+            st.ending = { id: 'END_OTHER', title: '我没有走进心理学院', summary: '16岁选科时主动转向了其他专业，开启了另一段学业人生。' };
+          },
+          nextNode: () => 'ENDING'
+        }
+      ]
+    },
+
+    S2: {
+      stage: '17岁 · 高二学习',
+      title: '17岁：高二的时间与精力分配',
+      sceneType: 'default',
+      text: () => '转眼你 17 岁了，升入高二。心理学表面上看重共情，其实大学里要学大量高数、心理统计学和英文文献。这一年你把课余精力放在哪里？',
+      choices: [
+        {
+          id: 'S2_STAT',
+          text: '主攻数学、英语和错题整理，打牢理科与文献底子',
+          resultText: () => '你把薄弱环节稳步补了上来，模拟考排名稳步往前走。',
+          effect: (s) => {
+            s.studyMode = 'solid';
+            s.age = 18;
+            s.stage = '18岁 · 高三';
+            addLog(s, '高二重心', '稳抓数学与英语');
+          },
+          nextNode: () => 'S3_DECISION'
+        },
+        {
+          id: 'S2_CLUB',
+          text: '兼顾课业的同时担任心理社社长，排心理剧和校园调研',
+          resultText: () => '你组织了几场全校性的青少年情绪问卷调研，表达与协调能力大涨，但刷题时间被占去不少。',
+          effect: (s) => {
+            s.studyMode = 'club';
+            s.hasResearchProj = true;
+            s.age = 18;
+            s.stage = '18岁 · 高三';
+            addLog(s, '高二重心', '校园心理社与调研活动');
+          },
+          nextNode: () => 'S3_DECISION'
+        }
+      ]
+    },
+
+    S3_DECISION: {
+      stage: '18岁 · 高三抉择',
+      title: '18岁：高考前最后一次取舍',
+      sceneType: 'default',
+      text: (s) => `今年你 18 岁，来到高三下学期。${s.intlTrack ? '你同时手握海外大学预科申请机会和国内高考复习任务。' : '距离高考只剩最后三个月，模拟考压力扑面而来。'}你打算怎么冲刺？`,
+      choices: (s) => {
+        const list = [
+          {
+            id: 'S3_CRAM',
+            text: '暂停一切社团与课外调研，全力刷题冲刺国内高考',
+            resultText: () => '你心无旁骛地熬过了最后三个月。',
+            effect: (st) => {
+              st.gaokaoScore = st.studyMode === 'solid' ? 662 : 624;
+              addLog(st, '高考冲刺', `全力备考，取得 ${st.gaokaoScore} 分`);
+            },
+            nextNode: () => 'S3_SCORE'
+          },
+          {
+            id: 'S3_BAL',
+            text: '保留自己的社会心理小课题和兴趣阅读，按正常节奏备考',
+            resultText: () => '你没有把自己逼成做题机器，完整保留了一份青少年心理观察报告。',
+            effect: (st) => {
+              st.hasResearchProj = true;
+              st.gaokaoScore = st.studyMode === 'solid' ? 615 : 568;
+              addLog(st, '高考备考', `保留调研项目，取得 ${st.gaokaoScore} 分`);
+            },
+            nextNode: () => 'S3_SCORE'
+          }
+        ];
+        if (s.character === 'P2' && s.intlTrack) {
+          list.push({
+            id: 'S3_DIRECT_ABROAD',
+            text: '直接凭雅思成绩与家庭预算，申请海外心理学本科（跳过国内卷高考）',
+            resultText: () => '家里全力支持了每年约 40 万人民币的海外留学预算，你拿到了海外大学心理学本科录取通知书！',
+            effect: (st) => {
+              st.gaokaoScore = 0;
+              st.university = '海外大学心理学院（本科直录）';
+              st.city = '海外留学';
+              st.isAbroadGrad = true;
+              st.hasAbroadReady = true;
+              st.age = 19;
+              st.stage = '19岁 · 海外本科';
+              addLog(st, '出国留学', '18岁直录海外心理学本科');
+            },
+            nextNode: () => 'S4'
+          });
+        }
+        return list;
+      }
+    },
+
+    S3_SCORE: {
+      stage: '18岁 · 志愿填报',
+      title: '18岁：高考放榜与院校解锁',
+      sceneType: 'score_report',
+      text: (s) => `18 岁的夏天，高考分数公布：**${s.gaokaoScore} 分**。结合你的选考科目（${s.hasPhysics ? '含物理' : '无物理'}）与高校参考线，以下学校向你敞开了大门：`,
+      choices: (s) => {
+        const list = UNIVERSITIES.map(u => ({
+          id: `UNI_${u.id}`,
+          text: `填报 ${u.name}（${u.major}｜参考分 ${u.refScore}${u.needPhysics ? '｜限选物理' : ''}）`,
+          condition: (st) => st.gaokaoScore >= u.refScore && (!u.needPhysics || st.hasPhysics),
+          lockReason: (st) => {
+            if (u.needPhysics && !st.hasPhysics) return '该校理科心理学专业要求选考物理';
+            return `本局分数 ${st.gaokaoScore} 分，未达到参考分 ${u.refScore} 分`;
+          },
+          resultText: () => `恭喜！你被 ${u.name} 的 ${u.major} 专业正式录取。`,
+          effect: (st) => {
+            st.university = u.name;
+            st.uniId = u.id;
+            st.city = u.city;
+            st.degree = '本科在读';
+            st.age = 19;
+            st.stage = '19岁 · 大学';
+            addLog(st, '大学录取', `${u.name} ${u.major}`);
+          },
+          nextNode: () => 'S4'
+        }));
+        list.push({
+          id: 'UNI_RETAKE',
+          text: '对当前志愿不满意，决定复读一年',
+          resultText: () => '你决定再给自己一年时间重新来过。',
+          effect: (st) => {
+            st.ending = { id: 'END_RETAKE', title: '把下一年留给复读班', summary: '18岁决定复读冲刺更理想的心理学高校，故事将在下一年重启。' };
+          },
+          nextNode: () => 'ENDING'
+        });
+        return list;
+      }
+    },
+
+    S4: {
+      stage: '19–21岁 · 大学分流',
+      title: '大学三年：你在学哪一种“心理学”？',
+      sceneType: 'uni_schedule',
+      text: (s) => `19 岁走进${s.university}，你很快发现现实中的心理学和你想象的不太一样——第一年就要学《心理统计学》《实验心理学》和《生理心理学》，而不是教你“读心术”。在修完共同必修课之外，你把额外精力押在哪个方向？`,
+      choices: (s) => [
+        {
+          id: 'S4_UX',
+          text: '统计编程（Python/SPSS）＋眼动与人机交互实验',
+          condition: (st) => st.hasPhysics || st.studyMode === 'solid',
+          lockReason: () => '需要高中理科物理背景或扎实数理基础',
+          resultText: () => '你成了实验室里最会写代码分析眼动和用户行为数据的人。',
+          effect: (st) => {
+            st.uniFocus = 'ux';
+            st.age = 21;
+            st.stage = '21岁 · 大三暑假';
+            addLog(st, '大学分流', '统计编程与人机交互（UX）');
+          },
+          nextNode: () => 'S5'
+        },
+        {
+          id: 'S4_CLIN',
+          text: '变态心理学与医院临床量表测验实操',
+          resultText: () => '你熟背了常用临床评估量表，也清楚非医学背景在医院的执业边界——没有处方权，不能当精神科医生，但可以考心理治疗师。',
+          effect: (st) => {
+            st.uniFocus = 'clinical';
+            st.age = 21;
+            st.stage = '21岁 · 大三暑假';
+            addLog(st, '大学分流', '临床评估与医院心理方向');
+          },
+          nextNode: () => 'S5'
+        },
+        {
+          id: 'S4_COUNSEL',
+          text: '心理咨询理论、团体辅导与学校心理热线志愿值班',
+          resultText: () => '你开始系统学习共情、倾听与咨询伦理，积累了最初的热线接听经验。',
+          effect: (st) => {
+            st.uniFocus = 'counsel';
+            st.age = 21;
+            st.stage = '21岁 · 大三暑假';
+            addLog(st, '大学分流', '心理咨询与热线实务');
+          },
+          nextNode: () => 'S5'
+        },
+        {
+          id: 'S4_TEACH',
+          text: '教育心理学、普通话与中小学心理健康教育教资准备',
+          resultText: () => '你提前考过了心理健康教育教师资格笔试与普通话，准备走学校心理教师路线。',
+          effect: (st) => {
+            st.uniFocus = 'teach';
+            st.age = 21;
+            st.stage = '21岁 · 大三暑假';
+            addLog(st, '大学分流', '中小学心理健康教育准备');
+          },
+          nextNode: () => 'S5'
+        },
+        {
+          id: 'S4_ABROAD',
+          text: '全英文科研论文＋雅思/托福冲刺（准备申请海外硕士或直博）',
+          resultText: () => '你跟着导师发了一篇英文论文，语言成绩也顺利达标。',
+          effect: (st) => {
+            st.uniFocus = 'abroad';
+            st.hasAbroadReady = true;
+            st.age = 21;
+            st.stage = '21岁 · 大三暑假';
+            addLog(st, '大学分流', '英文科研与留学标化准备');
+          },
+          nextNode: () => 'S5'
+        },
+        {
+          id: 'S4_PART',
+          text: '完成必修课，把课余时间拿去打工兼职或考公准备',
+          resultText: () => '你靠家教和兼职攒了点生活费，虽然没有专项实验履历，但保留了普通企业 HR、特教康复和考公入口。',
+          effect: (st) => {
+            st.uniFocus = 'parttime';
+            st.age = 21;
+            st.stage = '21岁 · 大三暑假';
+            addLog(st, '大学分流', '兼职补贴与通用就业准备');
+          },
+          nextNode: () => 'S5'
+        }
+      ]
+    },
+
+    S5: {
+      stage: '21岁 · 大三暑假',
+      title: '21岁：大三暑假的真实试水',
+      sceneType: 'default',
+      text: () => '21 岁的暑假，你必须走出课堂，去真实的机构和企业里看看心理学到底怎么赚钱、怎么运转。你的选择是：',
+      choices: [
+        {
+          id: 'S5_UX',
+          text: '去科技/游戏大厂做 UX 用户研究实习（看玩家眼动和产品体验）',
+          condition: (s) => s.uniFocus === 'ux' || s.uniFocus === 'abroad',
+          lockReason: () => '需要统计编程/实验人因或英文科研背景',
+          resultText: () => '你用数据帮产品经理砍掉了一个反人类的新手弹窗，拿到了实习转正留用意向！',
+          effect: (s) => {
+            s.hasUxOffer = true;
+            s.age = 22;
+            addLog(s, '暑期实习', '大厂 UX 用研实习（获留用意向）');
+          },
+          nextNode: () => 'S6'
+        },
+        {
+          id: 'S5_CLIN',
+          text: '去精神卫生中心/综合医院心理科做测验见习',
+          condition: (s) => s.uniFocus === 'clinical',
+          lockReason: () => '需要临床量表测验实操背景',
+          resultText: () => '你每天帮几十位门诊患者做量表评估，真正看清了医院心理科的高压与规范。',
+          effect: (s) => {
+            s.hasClinicalExp = true;
+            s.age = 22;
+            addLog(s, '暑期实习', '医院心理科测验见习');
+          },
+          nextNode: () => 'S6'
+        },
+        {
+          id: 'S5_COUNSEL',
+          text: '去社会心理咨询机构做见习助理（几乎无薪，补贴交通费）',
+          condition: (s) => s.uniFocus === 'counsel' || s.uniFocus === 'clinical',
+          lockReason: () => '需要咨询热线或临床背景',
+          resultText: () => '你亲眼看到真实咨询师是怎么被督导费、个人体验费和房租压得喘不过气的，也攒下了最初的接案记录。',
+          effect: (s) => {
+            s.hasCounselHours = true;
+            s.age = 22;
+            addLog(s, '暑期实习', '社会心理咨询机构见习');
+          },
+          nextNode: () => 'S6'
+        },
+        {
+          id: 'S5_ABA',
+          text: '去特殊儿童与孤独症（ABA）康复机构做一线干预实习',
+          resultText: () => '这是极少人提前了解但刚需极强的行业——高强度一对一训练非常磨人，但每一次孩子有进步都无比真实。',
+          effect: (s) => {
+            s.internship = 'aba';
+            s.age = 22;
+            addLog(s, '暑期实习', '孤独症 ABA 康复干预实习');
+          },
+          nextNode: () => 'S6'
+        },
+        {
+          id: 'S5_TEACH',
+          text: '去中学心理辅导室跟岗试讲',
+          condition: (s) => s.uniFocus === 'teach' || s.uniFocus === 'counsel',
+          lockReason: () => '需要心理健康教育教资或咨询准备',
+          resultText: () => '你上完了人生第一堂中学生涯心理课，也见识了学校老师兼顾德育杂务的日常。',
+          effect: (s) => {
+            s.hasTeachPrep = true;
+            s.age = 22;
+            addLog(s, '暑期实习', '中学心理辅导室跟岗');
+          },
+          nextNode: () => 'S6'
+        },
+        {
+          id: 'S5_HR',
+          text: '去企业人力资源部做招聘与人才测评实习',
+          resultText: () => '你学会了把心理学测验工具用到企业招聘筛选里。',
+          effect: (s) => {
+            s.internship = 'hr';
+            s.age = 22;
+            addLog(s, '暑期实习', '企业 HR 与人才测评实习');
+          },
+          nextNode: () => 'S6'
+        }
+      ]
+    },
+
+    S6: {
+      stage: '22岁 · 本科毕业',
+      title: '22岁：大学毕业，八条截然不同的人生入口',
+      sceneType: 'default',
+      text: (s) => `今年你 22 岁，拿到了${s.university}的本科学位。${CHARACTERS[s.character].familyLabel}的现实条件就摆在眼前，接下来你决定走哪条路？`,
+      choices: (s) => [
+        {
+          id: 'S6_UX',
+          text: '选择工作城市 → 进入科技/游戏大厂 UX 用户研究岗位',
+          condition: (st) => st.hasUxOffer || st.uniFocus === 'ux',
+          lockReason: () => '需要 UX 用研实习或统计实验人因背景',
+          resultText: () => '你拿着作品集和实验报告，准备挑选一座城市开启互联网/科技大厂用研生涯。',
+          effect: (st) => {
+            st.degree = '本科';
+            st.targetCorpRoute = 'ux';
+            addLog(st, '毕业去向', '进入科技/游戏大厂 UX 用研');
+          },
+          nextNode: () => 'CITY_PICK'
+        },
+        {
+          id: 'S6_HR',
+          text: '选择工作城市 → 进入企业 HR 人才测评 / 组织发展（OD）',
+          resultText: () => '你决定去市场化企业做人才测评与员工关系。',
+          effect: (st) => {
+            st.degree = '本科';
+            st.targetCorpRoute = 'hr';
+            addLog(st, '毕业去向', '进入企业 HR/人才测评');
+          },
+          nextNode: () => 'CITY_PICK'
+        },
+        {
+          id: 'S6_COUNSEL',
+          text: '进入社会心理咨询机构见习（熬小时数，自费找督导）',
+          condition: (st) => st.hasCounselHours || st.uniFocus === 'counsel' || st.character === 'P2',
+          lockReason: () => '需要咨询见习/热线经历，或足够支撑前期低收入的家庭条件',
+          resultText: () => '你签下了见习咨询师协议，很快就要直面“督导费比课时费还贵”的现实考验。',
+          effect: (st) => {
+            st.degree = '本科';
+            st.company = '晴空心理咨询中心（模拟）';
+            st.city = st.character === 'P2' ? '杭州/上海' : '杭州';
+            st.age = 23;
+            addLog(st, '毕业去向', '入职社会心理咨询机构见习');
+          },
+          nextNode: () => 'R_COUNSEL_W1'
+        },
+        {
+          id: 'S6_HOSP',
+          text: '应聘医院心理科测验员，备考卫健委“心理治疗师”资格',
+          condition: (st) => st.hasClinicalExp || st.uniFocus === 'clinical',
+          lockReason: () => '需要临床量表测验实习或临床心理方向准备',
+          resultText: () => '你顺利进入医院心理科担任测验员，开始准备卫健委心理治疗师考试。',
+          effect: (st) => {
+            st.degree = '本科';
+            st.company = '某市级精神卫生中心/心理科（模拟）';
+            st.city = '浙江地级市';
+            st.age = 23;
+            addLog(st, '毕业去向', '入职医院心理科备考治疗师');
+          },
+          nextNode: () => 'R_HOSP_W1'
+        },
+        {
+          id: 'S6_SCHOOL',
+          text: '考取中小学心理健康教育教资，应聘学校心理老师',
+          resultText: () => '你拿到了心理健康教育教师资格证，开始看各地学校编制与合同制招聘。',
+          effect: (st) => {
+            st.degree = '本科';
+            st.age = 23;
+            addLog(st, '毕业去向', '准备中小学心理老师招聘');
+          },
+          nextNode: () => 'R_SCHOOL_W1'
+        },
+        {
+          id: 'S6_ABA',
+          text: '进入孤独症（ABA）与特殊儿童融合教育机构',
+          resultText: () => '你入职了一家特教康复机构，成为一线行为干预师。',
+          effect: (st) => {
+            st.degree = '本科';
+            st.company = '向日葵儿童发展中心（模拟）';
+            st.city = '宁波/杭州';
+            st.age = 23;
+            addLog(st, '毕业去向', '进入特殊儿童干预行业');
+          },
+          nextNode: () => 'R_ABA_W1'
+        },
+        {
+          id: 'S6_ABROAD_MA',
+          text: '出国攻读心理学硕士（英国/澳洲/美国/香港）',
+          condition: (st) => canAffordAbroad(st) && (st.hasAbroadReady || st.character === 'P2'),
+          lockReason: () => '需要家庭留学预算（周予安家庭）或极高奖学金+全英文科研准备',
+          resultText: () => '你飞往海外攻读心理学硕士，一年半后将带着海归学历回国面对真实的就业市场。',
+          effect: (st) => {
+            st.degree = '海外硕士';
+            st.isAbroadGrad = true;
+            st.age = 24;
+            st.city = '海外留学中';
+            addLog(st, '出国读研', '攻读海外心理学硕士');
+          },
+          nextNode: () => 'G_ABROAD_RETURN'
+        },
+        {
+          id: 'S6_GRAD',
+          text: '国内考研（应用心理专硕 MAP / 学术硕士）',
+          resultText: () => '你投入到了考研复习大军中，准备用更高学历撬动好岗位。',
+          effect: (st) => {
+            st.age = 23;
+            addLog(st, '毕业去向', '参加国内心理学考研');
+          },
+          nextNode: () => 'G_DOMESTIC'
+        },
+        {
+          id: 'S6_MEDIA',
+          text: '尝试做心理学泛科普自媒体（短视频/播客/公众号）',
+          resultText: () => '你注册了账号，打算把晦涩的心理实验讲给大众听。',
+          effect: (st) => {
+            st.degree = '本科';
+            st.city = '杭州';
+            st.age = 23;
+            addLog(st, '毕业去向', '全职尝试心理科普自媒体');
+          },
+          nextNode: () => 'R_MEDIA_W1'
+        }
+      ]
+    },
+
+    // ==================== 城市选择 ====================
+    CITY_PICK: {
+      stage: '22岁 · 城市抉择',
+      title: '22岁：选择你的工作城市',
+      sceneType: 'default',
+      text: (s) => `你今年 ${s.age} 岁。不同的城市决定了完全不同的薪资起点、房租成本和生活节奏：`,
+      choices: [
+        {
+          id: 'CP_TIER1',
+          text: '深圳 / 上海（一线高薪高压：大厂机会最多、起薪最高，房租占掉一大半）',
+          resultText: () => '你拖着行李箱来到一线城市，开始了高强度的职场冲刺。',
+          effect: (s) => {
+            s.city = '深圳/上海';
+            s.cityTier = 'tier1';
+            s.age = s.age + 1;
+            addLog(s, '城市选择', '深圳/上海');
+          },
+          nextNode: () => 'R_CORP_W1'
+        },
+        {
+          id: 'CP_NEW1',
+          text: '杭州 / 苏州（新一线枢纽：薪资有竞争力，高铁一小时回浙江老家）',
+          resultText: () => '你落脚杭州，在工作机会与回家距离之间取了个中间值。',
+          effect: (s) => {
+            s.city = '杭州/苏州';
+            s.cityTier = 'new1';
+            s.age = s.age + 1;
+            addLog(s, '城市选择', '杭州/苏州');
+          },
+          nextNode: () => 'R_CORP_W1'
+        },
+        {
+          id: 'CP_LOCAL',
+          text: '浙江老家城市（安稳低压力：薪资只有一线一半左右，但离家近、花销低）',
+          resultText: () => '你决定回浙江本地工作，把下班时间留给生活。',
+          effect: (s) => {
+            s.city = '浙江本地城市';
+            s.cityTier = 'local';
+            s.age = s.age + 1;
+            addLog(s, '城市选择', '浙江本地城市');
+          },
+          nextNode: () => 'R_CORP_W1'
+        }
+      ]
+    },
+
+    // ==================== 考研与海归分支 ====================
+    G_ABROAD_RETURN: {
+      stage: '24岁 · 海归归国',
+      title: '24岁：海外心理学硕士毕业回国',
+      sceneType: 'default',
+      text: () => '转眼你 24 岁，顺利拿到了海外心理学硕士学位（家里已为此支出约 50–70 万）。回国求职时你立刻遇到了现实反差：外企与大厂很认你的英文和海外视野，但国内部分体制内岗位质疑“一年制海归硕士”或专业名称目录对不上。接下来你怎么选？',
+      choices: [
+        {
+          id: 'GA_UX',
+          text: '冲刺外企/大厂 UX 用研或 AI 交互岗位',
+          resultText: () => '你的全英文报告和海外实验背景在头部大厂非常吃香！',
+          effect: (s) => {
+            s.targetCorpRoute = 'ux';
+            addLog(s, '海归求职', '入职大厂/外企用研');
+          },
+          nextNode: () => 'CITY_PICK'
+        },
+        {
+          id: 'GA_COUNSEL',
+          text: '去一线城市高端双语咨询机构做咨询师（依然要从头攒本土督导小时数）',
+          resultText: () => '虽然有海归光环，但行业规矩是本土个案和督导小时数一点不能少。',
+          effect: (s) => {
+            s.company = '汇心国际心理中心（模拟）';
+            s.city = '上海';
+            addLog(s, '海归求职', '高端双语咨询机构');
+          },
+          nextNode: () => 'R_COUNSEL_W1'
+        },
+        {
+          id: 'GA_PHD',
+          text: '继续申请海外或国内顶尖高校心理学博士',
+          resultText: () => '你决定走到底，花四年多拿一个心理学博士学位。',
+          effect: (s) => {
+            s.degree = '心理学博士';
+            s.age = 29;
+            addLog(s, '继续读博', '29岁取得心理学博士学位');
+          },
+          nextNode: () => 'R_PHD_CHOICE'
+        }
+      ]
+    },
+
+    G_DOMESTIC: {
+      stage: '23–25岁 · 国内考研',
+      title: '23岁：考研放榜时刻',
+      sceneType: 'default',
+      text: (s) => {
+        const pass = s.studyMode === 'solid' || s.gaokaoScore >= 611 || s.uniFocus === 'ux' || s.uniFocus === 'abroad';
+        return pass
+          ? '今年你 23 岁。经过一年高强度背书和统计刷题，你顺利考上了心理学硕士研究生！读到 25 岁毕业时，你的学历门槛彻底打开。'
+          : '今年你 23 岁。心理学考研分数线卷得吓人，你差了几分未能进复试。';
+      },
+      choices: (s) => {
+        const pass = s.studyMode === 'solid' || s.gaokaoScore >= 611 || s.uniFocus === 'ux' || s.uniFocus === 'abroad';
+        if (pass) {
+          return [
+            {
+              id: 'GD_TO_UX',
+              text: '25岁硕士毕业 → 进大厂做 UX 用研或 AI 心理交互',
+              resultText: () => '硕士学历让你直接够到了大厂核心研发与用研岗的门槛。',
+              effect: (st) => {
+                st.degree = '硕士';
+                st.age = 25;
+                st.targetCorpRoute = 'ux';
+                addLog(st, '硕士毕业', '25岁冲刺大厂用研');
+              },
+              nextNode: () => 'CITY_PICK'
+            },
+            {
+              id: 'GD_TO_HOSP',
+              text: '25岁硕士毕业 → 进三甲医院心理科或高校心理中心',
+              resultText: () => '硕士学历让你拿到了三甲医院和高校心理中心的入场券！',
+              effect: (st) => {
+                st.degree = '硕士';
+                st.age = 25;
+                st.company = '省级三甲医院心理科（模拟）';
+                st.city = '杭州';
+                addLog(st, '硕士毕业', '25岁入职医院/高校心理岗位');
+              },
+              nextNode: () => 'R_HOSP_W1'
+            },
+            {
+              id: 'GD_TO_PHD',
+              text: '25岁继续读博，冲击高校教职与科研',
+              resultText: () => '你一头扎进核磁和脑电实验室，四年后 29 岁博士毕业。',
+              effect: (st) => {
+                st.degree = '心理学博士';
+                st.age = 29;
+                addLog(st, '博士毕业', '29岁完成心理学博士学业');
+              },
+              nextNode: () => 'R_PHD_CHOICE'
+            }
+          ];
+        }
+        return [
+          {
+            id: 'GD_FAIL_RETRY',
+            text: '脱产二战再考一年',
+            condition: (st) => st.character !== 'P1',
+            lockReason: () => '普通工薪家庭难以承受长期脱产无收入备考',
+            resultText: () => '家里支持你再试一年，结果依然充满不确定性。',
+            effect: (st) => {
+              st.ending = { id: 'END_RETRY2', title: '把下一年留给二战', summary: '23岁选择在家再战考研一年。' };
+            },
+            nextNode: () => 'ENDING'
+          },
+          {
+            id: 'GD_FAIL_WORK',
+            text: '立刻止损，转向企业 HR / 特教康复 / 学校合同岗',
+            resultText: () => '你不再死磕考研，立刻投身职场攒真实工作经验。',
+            effect: (st) => {
+              st.degree = '本科';
+              st.targetCorpRoute = 'hr';
+              addLog(st, '考研转向', '放弃二战，直接进入职场');
+            },
+            nextNode: () => 'CITY_PICK'
+          }
+        ];
+      }
+    },
+
+    // ==================== 职业线：大厂 UX / HR ====================
+    R_CORP_W1: {
+      stage: '职场 · 企业赛道',
+      title: '职场起步：待遇落差与“读心术”误解',
+      sceneType: 'badge',
+      text: (s) => {
+        const isUx = s.targetCorpRoute === 'ux';
+        let pay = '';
+        if (isUx) {
+          pay = s.cityTier === 'tier1'
+            ? (s.degree !== '本科' ? '年薪 26–34 万元' : '年薪 16–22 万元')
+            : (s.cityTier === 'new1' ? '年薪 18–26 万元' : '年薪 10–14 万元');
+        } else {
+          pay = s.cityTier === 'tier1' ? '年薪 14–20 万元' : (s.cityTier === 'new1' ? '年薪 11–16 万元' : '年包 8–10 万元');
+        }
+        s.company = isUx ? '星云互动科技有限公司（模拟）' : '宏景实业集团（模拟）';
+        s.role = isUx ? 'UX 用户研究工程师' : 'HR 人才测评与员工关系专员';
+        s.contract = `劳动合同｜${pay}（游戏模拟｜${s.city}）`;
+        return `今年你 ${s.age} 岁，入职了${s.company}（${s.contract}）。\n\n刚入职没两周，部门总监在聚餐时笑着对你说：“小${CHARACTERS[s.character].name[0]}啊，你是学心理学的，快帮我看看旁边新来的总监是不是在敷衍我？顺便把团队每个人的心理测试原卷发我一份。”`;
+      },
+      choices: [
+        {
+          id: 'CORP_ETHIC',
+          text: '笑着婉拒“读心术”调侃，坚持专业底线不泄露员工心理测评原卷隐私',
+          resultText: () => '你用“心理学不做微表情算命，测评原卷受保密协议保护”挡了回去，虽然老板有点尴尬，但团队同事开始真正信任你。',
+          effect: (s) => {
+            s.age += 3;
+            addLog(s, '职业边界', '拒绝泄露测评隐私，打破读心术刻板印象');
+          },
+          nextNode: () => 'R_CORP_W4'
+        },
+        {
+          id: 'CORP_SLIDE',
+          text: '用含糊的“沟通风格建议”打圆场，私下还是把脱敏汇总报告给了老板',
+          resultText: () => '你保住了和领导的关系，但也隐约觉得自己在被当成工具人。',
+          effect: (s) => {
+            s.age += 3;
+            addLog(s, '职场妥协', '以脱敏报告换取领导满意');
+          },
+          nextNode: () => 'R_CORP_W4'
+        }
+      ]
+    },
+
+    R_CORP_W4: {
+      stage: '26–29岁 · 职场动荡',
+      title: '业务裁撤与城市生活冲突',
+      sceneType: 'notice',
+      text: (s) => `一晃你 ${s.age} 岁了。大环境波动下，公司突然裁撤了非核心业务线——你的部门首当其冲面临缩编。同时，你在${s.city}的生活成本与家人的催促也摆在桌面上。`,
+      choices: (s) => [
+        {
+          id: 'CORP_AI',
+          text: '带着实验与数据作品集，跳槽去新兴的 AI 大模型交互/心理安全评估团队',
+          condition: (st) => st.targetCorpRoute === 'ux' || st.hasPhysics,
+          lockReason: () => '需要 UX 用研或理科实验统计背景',
+          resultText: () => '你踩中了 AI 时代的新风口，专门负责大模型心理安全边界与多模态交互评估，年薪跃升至 38–45 万！',
+          effect: (st) => {
+            st.age += 2;
+            st.role = 'AI 交互与心理评估专家';
+            st.contract = `劳动合同｜年薪 38–45 万元（游戏模拟｜${st.city}）`;
+            st.ending = { id: 'END_AI_UX', title: '用心理学和 AI 对话', summary: '把实验设计与心理测量带入科技前沿，成为高薪且稀缺的人机交互专家。' };
+          },
+          nextNode: () => 'ENDING'
+        },
+        {
+          id: 'CORP_EAP',
+          text: '转型独立企业 EAP（员工心理援助）顾问，服务多家公司',
+          resultText: () => '你不再绑死在一家公司，而是为十几家企业提供危机干预与组织健康咨询。',
+          effect: (st) => {
+            st.age += 2;
+            st.role = '企业 EAP 高级顾问';
+            st.contract = '项目合作制｜年收入 20–28 万元（波动，游戏模拟）';
+            st.ending = { id: 'END_EAP', title: '企业的心理守夜人', summary: '在商业组织与个体心理健康之间架起桥梁。' };
+          },
+          nextNode: () => 'ENDING'
+        },
+        {
+          id: 'CORP_HOME',
+          text: '厌倦了一线城市内卷，拿着积蓄回浙江老家考编或做安稳 HR',
+          resultText: () => '你告别了高房租和随时可能被裁的焦虑，回到浙江本地过上规律的生活。',
+          effect: (st) => {
+            st.age += 2;
+            st.city = '浙江本地城市';
+            st.role = '本地企业人事主管';
+            st.contract = '劳动合同｜年包 10–13 万元（生活安稳，游戏模拟）';
+            st.ending = { id: 'END_LOCAL_HR', title: '把下班时间还给自己', summary: '主动走出高薪高压的一线城市，回到熟悉的小城安稳生活。' };
+          },
+          nextNode: () => 'ENDING'
+        }
+      ]
+    },
+
+    // ==================== 职业线：心理咨询与督导 ====================
+    R_COUNSEL_W1: {
+      stage: '23–25岁 · 咨询见习',
+      title: '23岁：督导费比课时费还贵的头两年',
+      sceneType: 'badge',
+      text: (s) => {
+        s.role = '见习心理咨询师';
+        s.contract = '小时分成制｜前两年年净收入约 3–6 万元（扣除督导与体验费后，游戏模拟）';
+        return `今年你 ${s.age} 岁，正式入职${s.company}。现实立刻给你上了一课：你接 1 小时咨询只能分到 100 元，但每周找资深督导师做督导要花 600 元/小时，还要做自己的个人体验（500 元/小时）。\n\n${s.character === 'P1' ? '普通工薪家庭的你，看着银行卡余额和房租账单，开始感到巨大的现金流压力。' : '好在家里还能兜底生活费，让你能把注意力放在个案本身。'}`;
+      },
+      choices: (s) => [
+        {
+          id: 'CN_ETHIC_HOLD',
+          text: '机构老板暗示你“诱导来访者一次性买两万块套餐”，你拒绝做商业推销',
+          resultText: () => '你守住了咨询伦理底线，没有把焦虑当成销售话术，但你的派案量被老板刻意减少了。',
+          effect: (st) => {
+            st.age += 2;
+            addLog(st, '拒绝商业化', '拒绝诱导来访者充值套餐');
+          },
+          nextNode: () => 'R_COUNSEL_ETHIC'
+        },
+        {
+          id: 'CN_PART_SURVIVE',
+          text: '白天去公司做兼职/带团辅补贴房租，晚上继续攒咨询小时数与督导',
+          resultText: () => '日子过得紧巴巴，但你硬是没有被房租淘汰出局。',
+          effect: (st) => {
+            st.age += 2;
+            addLog(st, '兼职熬期', '靠副业支撑度过见习低收入期');
+          },
+          nextNode: () => 'R_COUNSEL_ETHIC'
+        }
+      ]
+    },
+
+    R_COUNSEL_ETHIC: {
+      stage: '25–28岁 · 咨询室伦理红线',
+      title: '危机时刻：保密例外与移情边界',
+      sceneType: 'notice',
+      text: (s) => `今年你 ${s.age} 岁，个案逐渐稳定。第 9 次咨询时，一位年轻来访者低声告诉你：“我买好了药，打算这周末结束一切——但这是我只告诉你的秘密，你如果告诉任何人，我以后再也不信任心理咨询了。”\n\n同时，另一位经济优渥的来访者提出“送你一套名牌礼物，聘你当私人生活顾问”。`,
+      choices: (s) => [
+        {
+          id: 'CE_STRICT',
+          text: '严格触发“保密例外”立即启动危机干预联系监护人，同时严正拒绝私人礼品与双重关系',
+          resultText: () => '虽然第一位来访者起初非常愤怒，但你的果断介入保住了对方的生命；督导与行业协会高度认可你的专业伦理操守！',
+          effect: (st) => {
+            st.age += 3;
+            if (st.character === 'P1' && !st.hasAbroadReady) {
+              // Even P1 can make it if they held on, or choose steady path
+            }
+            st.role = '独立执业心理咨询师';
+            st.contract = '独立执业｜单次咨询 600–900元，年收入 24–38 万元（游戏模拟）';
+            st.ending = { id: 'END_COUNSELOR', title: '在安全边界内接住另一个人', summary: '熬过了漫长而昂贵的督导与低薪期，守住伦理底线，成为真正值得信赖的成熟咨询师。' };
+          },
+          nextNode: () => 'ENDING'
+        },
+        {
+          id: 'CE_BREAK',
+          text: '心软答应替有自杀计划的来访者保密，或接受私人顾问高薪邀约',
+          resultText: () => '你跨过了心理学执业最致命的两条红线。不久后危机事件曝光或遭到伦理委员会投诉，你的咨询室执业声誉彻底终止。',
+          effect: (st) => {
+            st.age += 1;
+            st.role = '执业资格受限/转行调整中';
+            st.contract = '暂时没有咨询收入';
+            st.ending = { id: 'END_ETHIC_FAIL', title: '跨过伦理红线的代价', summary: '心理咨询不是靠好心和情面工作——忽视保密例外与双重关系边界，让你提前告别了咨询室。' };
+          },
+          nextNode: () => 'ENDING'
+        }
+      ]
+    },
+
+    // ==================== 职业线：医院心理科 ====================
+    R_HOSP_W1: {
+      stage: '23–28岁 · 医院心理科',
+      title: '医院里的心理治疗师：无处方权的日常',
+      sceneType: 'badge',
+      text: (s) => {
+        s.role = '医院心理治疗师（考取卫健委资格）';
+        s.contract = s.degree === '硕士'
+          ? '医院合同/在编｜年包 14–19 万元（游戏模拟）'
+          : '医院编外合同制｜年包 9–12 万元（游戏模拟）';
+        return `今年你 ${s.age} 岁，通过卫健委心理治疗师考试后留在${s.company}。每天上午你要连续做十几份量表评估，下午做认知行为治疗。有焦虑症患者家属拍着桌子问你：“为什么你们心理科不能直接给我孩子开安眠药？”`;
+      },
+      choices: [
+        {
+          id: 'HOSP_STAY',
+          text: '耐心解释医学与心理治疗分工边界，深耕医院临床干预与中级职称',
+          resultText: () => '你和精神科医生形成了默契的“药物＋心理”协同配合，成了科室里口碑极佳的中坚治疗师。',
+          effect: (s) => {
+            s.age += 4;
+            s.role = '三甲医院中级心理治疗师';
+            s.contract = '医院在编/骨干｜年包 16–21 万元（游戏模拟）';
+            s.ending = { id: 'END_THERAPIST', title: '白大褂里的倾听者', summary: '严守医疗与心理边界，在医院门诊日复一日用科学量表与循证治疗托住患者。' };
+          },
+          nextNode: () => 'ENDING'
+        },
+        {
+          id: 'HOSP_OUT',
+          text: '厌倦了医院流水线般的量表工作，带着临床经验转去企业做心理产品或自由执业',
+          resultText: () => '医院的严谨临床训练成了你最硬的背书，你顺利转入市场化发展。',
+          effect: (s) => {
+            s.age += 3;
+            s.role = '临床心理产品顾问';
+            st_contract_update: s.contract = '劳动合同｜年薪 22–28 万元（游戏模拟）';
+            s.ending = { id: 'END_CLIN_TRANS', title: '从门诊走向更广阔的现场', summary: '把医院临床评估经验转化成数字心理产品或独立执业能力。' };
+          },
+          nextNode: () => 'ENDING'
+        }
+      ]
+    },
+
+    // ==================== 职业线：学校心理老师 ====================
+    R_SCHOOL_W1: {
+      stage: '23–28岁 · 学校心理教育',
+      title: '学校心理老师：不止上心理课',
+      sceneType: 'badge',
+      text: (s) => {
+        const hasQuota = s.character === 'P3' || s.degree === '硕士' || s.hasTeachPrep;
+        s.company = hasQuota ? '某公办重点中学（在编/员额）' : '某民办/公办编外聘用学校';
+        s.role = '中小学心理健康教育教师';
+        s.contract = hasQuota ? '事业编/员额制｜年包 13–17 万元（游戏模拟）' : '编外合同制｜年包 8–10 万元（无编制，游戏模拟）';
+        return `今年你 ${s.age} 岁，入职${s.company}。你原以为自己只需要坐在咨询室等学生来聊天，结果一周要上 14 节心理课、做全校几千份危机筛查，还要帮德育处写汇报材料。凌晨一点，班主任突然打来电话说有学生情绪崩溃。`;
+      },
+      choices: [
+        {
+          id: 'SCH_HOLD',
+          text: '建立完善的学生危机转介机制，并在学校把心理剧和生涯课做出特色',
+          resultText: () => '虽然行政杂活依然很多，但每年都有毕业生回来谢谢你高三那年拉过他一把。',
+          effect: (s) => {
+            s.age += 5;
+            s.ending = { id: 'END_SCHOOL_TEACH', title: '校园里的安全岛', summary: '在中小学日复一日的心理课与危机守护中，成为了无数孩子青春期里的安全岛。' };
+          },
+          nextNode: () => 'ENDING'
+        },
+        {
+          id: 'SCH_GOV',
+          text: '考公转入公安/司法矫治或社区心理服务专岗',
+          resultText: () => '你发挥心理评估专长考入了司法/公安心理服务体系，成为一名特殊的心理工作者。',
+          effect: (s) => {
+            s.age += 4;
+            s.company = '政法/社区心理服务系统（模拟）';
+            s.role = '心理矫治与危机干预专员';
+            s.contract = '公务员/事业编｜年包 13–16 万元（游戏模拟）';
+            s.ending = { id: 'END_GOV_PSYCH', title: '高墙与街角之间的心理评估', summary: '把心理学专业用在司法矫正与基层突发危机安抚的第一线。' };
+          },
+          nextNode: () => 'ENDING'
+        }
+      ]
+    },
+
+    // ==================== 职业线：特殊儿童 ABA 干预 ====================
+    R_ABA_W1: {
+      stage: '23–28岁 · 特教与ABA干预',
+      title: '孤独症康复一线：高耐心与情绪耗竭',
+      sceneType: 'badge',
+      text: (s) => {
+        s.role = '一线 ABA 行为干预师';
+        s.contract = '劳动合同｜月薪 6,500–8,500元，年包约 9–11 万元（游戏模拟）';
+        return `今年你 ${s.age} 岁，在${s.company}每天和孤独症谱系儿童待在一起。一个“叫名字回头看你”的动作，可能要重复训练三百次。三年后，你面临着极强的情绪耗竭（Burnout），但也积累了稀缺的一线实操口碑。`;
+      },
+      choices: [
+        {
+          id: 'ABA_SUP',
+          text: '考取国际认证行为分析师（BCBA/BCaBA）路径，晋升为督导或合伙人',
+          resultText: () => '你挺过了最磨人的前三年，成为家长排着队找的资深特教督导，收入与价值感双双跃升！',
+          effect: (s) => {
+            s.age += 4;
+            s.role = '资深特教督导 / 康复中心合伙人';
+            s.contract = '合伙/督导收入｜年包 22–30 万元（游戏模拟）';
+            s.ending = { id: 'END_ABA_PRO', title: '把微小的进步变成奇迹', summary: '在极少有人知晓的特教融合领域深耕，用专业改变了几十个家庭的日常。' };
+          },
+          nextNode: () => 'ENDING'
+        },
+        {
+          id: 'ABA_REST',
+          text: '承认自己已经严重情绪耗竭，暂停一线干预并休整转岗',
+          resultText: () => '学心理学的人首先得照顾好自己。你果断离开高压一线，转做儿童测评产品或休息调整。',
+          effect: (s) => {
+            s.age += 2;
+            s.role = '儿童发展测评专员 / 休整中';
+            s.contract = '年包 10–13 万元（节奏放缓，游戏模拟）';
+            s.ending = { id: 'END_BURNOUT_CARE', title: '先接住耗竭的自己', summary: '正视高共情消耗带来的职业耗竭，体面转身去寻找更可持续的节奏。' };
+          },
+          nextNode: () => 'ENDING'
+        }
+      ]
+    },
+
+    // ==================== 职业线：自媒体科普 ====================
+    R_MEDIA_W1: {
+      stage: '23–26岁 · 心理科普自媒体',
+      title: '流量诱惑：严谨科普 vs “三秒看穿人心”',
+      sceneType: 'notice',
+      text: (s) => {
+        s.company = '个人心理科普工作室';
+        s.role = '心理科普创作者';
+        s.contract = '自媒体收入｜前期月均 3,000–5,000元（波动极高，游戏模拟）';
+        return `今年你 ${s.age} 岁。你认认真真写《依恋理论》和《实验心理学史》，阅读量只有几百；而 MCN 机构找上门，开价 **5 万元一条**让你拍《三个微表情看穿他在撒谎》《十秒识别自恋型人格》的爆款伪科学脚本。`;
+      },
+      choices: [
+        {
+          id: 'MED_KEEP',
+          text: '拒绝伪科学标题党商单，坚持做靠谱的大众心理科普与付费阅读社群',
+          resultText: () => '虽然没有一夜爆红，但你的内容被中学老师和家长自发转发，慢慢做成了一个干净且养活自己的小工作室。',
+          effect: (s) => {
+            s.age += 3;
+            s.contract = '工作室收入｜年收入 15–22 万元（稳定口碑，游戏模拟）';
+            s.ending = { id: 'END_GOOD_MEDIA', title: '做靠谱的心理翻译官', summary: '顶住流量诱惑，把晦涩的学术心理学翻译成普通人真正用得上的生活支持。' };
+          },
+          nextNode: () => 'ENDING'
+        },
+        {
+          id: 'MED_FAKE',
+          text: '为了快速变现接下 MCN 伪科学爆款脚本，靠情绪焦虑带货',
+          resultText: () => '短期内你确实赚到了快钱，但很快被专业同行群嘲拆穿、账号口碑崩盘，你也彻底讨厌起现在的自己。',
+          effect: (s) => {
+            s.age += 2;
+            s.contract = '账号停更/转型中（收入中断）';
+            s.ending = { id: 'END_FAKE_MEDIA', title: '流量退潮之后', summary: '迎合“读心术”猎奇赚到了快钱，却失去了作为心理学毕业生的专业尊严。' };
+          },
+          nextNode: () => 'ENDING'
+        }
+      ]
+    },
+
+    // ==================== 博士毕业：高校 vs 大厂 ====================
+    R_PHD_CHOICE: {
+      stage: '29岁 · 博士毕业',
+      title: '29岁：博士毕业的巨大薪资分水岭',
+      sceneType: 'notice',
+      text: () => '今年你 29 岁，终于熬过了五年心理学博士盲审与发论文。站在毕业路口，两个真实世界的报价摆在一起极具冲击力：',
+      choices: [
+        {
+          id: 'PHD_UNI',
+          text: '应聘大学心理学系讲师（“青椒”非升即走：基本年包 15–18 万，写基金、发论文、带学生）',
+          resultText: () => '你站上了大学讲台，虽然工资远不如同门进大厂的师兄，但你依然享受在实验室探索人类认知奥秘的自由。',
+          effect: (s) => {
+            s.company = '某重点高校心理学院（模拟）';
+            s.role = '高校讲师 / 硕士生导师';
+            s.city = '杭州/南京';
+            s.contract = '高校聘用合同｜年包 15–18 万元 + 科研绩效（游戏模拟）';
+            s.ending = { id: 'END_PROF', title: '实验室与三尺讲台', summary: '29岁博士毕业留校，在非升即走的考核压力下继续探索人类心理与脑科学。' };
+          },
+          nextNode: () => 'ENDING'
+        },
+        {
+          id: 'PHD_CORP',
+          text: '加入头部科技大厂做脑机接口/AI 心理对齐研究（年薪 45–55 万元）',
+          resultText: () => '你的认知神经科学与眼动/脑电背景在前沿科技大厂极其稀缺，一入职就拿到了令人震撼的高薪！',
+          effect: (s) => {
+            s.company = '前沿智能交互研究院（模拟）';
+            s.role = '高级人因与 AI 心理对齐科学家';
+            s.city = '深圳/上海';
+            s.contract = '劳动合同｜年薪 45–55 万元（游戏模拟）';
+            s.ending = { id: 'END_BCI_PHD', title: '心理学博士的硬核科技赛道', summary: '打破“学心理工资低”的刻板印象，用认知科学与实验功底在前沿科技界站稳高薪席位。' };
+          },
+          nextNode: () => 'ENDING'
+        }
+      ]
+    },
+
+    ENDING: {
+      stage: '人生结局',
+      title: '人生阶段总结',
+      sceneType: 'ending',
+      text: () => '',
+      choices: []
+    }
+  };
+
+  // ==================== APP STATE ====================
+  let appState = {
+    started: false,
+    currentNodeId: null,
+    state: createInitialState(),
+    pendingResult: null,
+    history: []
+  };
+
+  function saveToStorage() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+  }
+
+  function loadFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.state && parsed.currentNodeId) {
+          appState = parsed;
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function clearStorage() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function getAvatarSvg(charId) {
+    const c = CHARACTERS[charId];
+    return `
+      <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="30" fill="${c.avatarBg}" stroke="${c.avatarStroke}" stroke-width="2"/>
+        <circle cx="32" cy="24" r="10" fill="${c.avatarStroke}" opacity="0.85"/>
+        <path d="M18 50c0-7.5 6.3-12 14-12s14 4.5 14 12" stroke="${c.avatarStroke}" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  function renderPropCard(node, s) {
+    if (node.sceneType === 'score_report') {
+      return `
+        <div class="rounded-xl border-2 border-teal-200 bg-gradient-to-br p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-teal-100 pb-2">
+            <span class="text-xs font-bold tracking-wider text-teal-700 uppercase">18岁 · 高考成绩单（游戏模拟）</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-700 font-medium">${s.hasPhysics ? '选考含物理' : '偏文无物理'}</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <div class="text-xs text-stone-600">考生：${CHARACTERS[s.character].name}（${CHARACTERS[s.character].familyLabel}）</div>
+            <div class="text-3xl font-extrabold text-teal-700">${s.gaokaoScore}<span class="text-sm font-medium">分</span></div>
+          </div>
+        </div>
+      `;
+    }
+    if (node.sceneType === 'uni_schedule') {
+      return `
+        <div class="rounded-xl border border-stone-200 bg-stone-50 p-3.5 space-y-2">
+          <div class="text-xs font-bold text-stone-700">心理学专业共同必修课程</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${CORE_COURSES.map(c => `<span class="px-2 py-0.5 rounded bg-white border border-stone-200 text-[11px] text-stone-700">${c}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+    if (node.sceneType === 'badge' || node.sceneType === 'notice') {
+      if (!s.company && !s.role) return '';
+      return `
+        <div class="rounded-xl border border-stone-200 bg-stone-50 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-stone-200 text-stone-700">${s.age}岁 · 档案</span>
+              <span class="text-xs font-bold text-stone-900">${s.company || ''}</span>
+            </div>
+            <div class="text-xs text-stone-600">岗位：${s.role || '待定'} · 城市：${s.city}</div>
+          </div>
+          ${s.contract ? `<div class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-stone-700">${s.contract}</div>` : ''}
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function render() {
+    const root = document.getElementById('game-root');
+    const topBar = document.getElementById('top-bar');
+
+    if (!appState.started) {
+      topBar.classList.add('hidden');
+      renderIntro(root);
+      return;
+    }
+
+    topBar.classList.remove('hidden');
+    updateHud();
+
+    if (appState.pendingResult) {
+      renderResultStep(root);
+      return;
+    }
+
+    const node = NODES[appState.currentNodeId];
+    if (!node) return;
+
+    if (appState.currentNodeId === 'ENDING') {
+      renderEndingCard(root, appState.state.ending);
+      return;
+    }
+
+    const sceneText = typeof node.text === 'function' ? node.text(appState.state) : node.text;
+    const rawChoices = typeof node.choices === 'function' ? node.choices(appState.state) : node.choices;
+    const propHtml = renderPropCard(node, appState.state);
+
+    root.innerHTML = `
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-7 space-y-5 fade-in">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold text-teal-600">${node.stage}</div>
+          <h2 class="text-xl font-bold text-stone-900 leading-snug">${node.title}</h2>
+        </div>
+
+        ${propHtml}
+
+        <p class="text-[15px] text-stone-700 leading-relaxed whitespace-pre-line">${sceneText}</p>
+
+        <div class="space-y-2.5 pt-2">
+          <div class="text-xs font-semibold text-stone-400 uppercase tracking-wider">请做出选择</div>
+          ${rawChoices.map((c, idx) => {
+            const unlocked = c.condition ? c.condition(appState.state) : true;
+            const lockMsg = !unlocked && c.lockReason ? (typeof c.lockReason === 'function' ? c.lockReason(appState.state) : c.lockReason) : '';
+            return `
+              <button type="button" data-choice-idx="${idx}" ${unlocked ? '' : 'disabled'}
+                class="choice-btn w-full text-left px-4 py-3.5 rounded-xl border ${
+                  unlocked ? 'border-stone-200 bg-white hover:border-teal-500 hover:bg-teal-50 text-stone-800 cursor-pointer'
+                           : 'border-stone-200 bg-stone-50 text-stone-400'
+                }">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="text-sm font-medium leading-snug">${c.text}</span>
+                  <span class="text-xs shrink-0 mt-0.5 ${unlocked ? 'text-teal-600 font-bold' : 'text-stone-400'}">${unlocked ? '→' : '🔒 未解锁'}</span>
+                </div>
+                ${lockMsg ? `<div class="mt-1.5 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1 inline-block">条件限制：${lockMsg}</div>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('button[data-choice-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        handleChoice(rawChoices[Number(btn.getAttribute('data-choice-idx'))]);
+      });
+    });
+  }
+
+  function renderIntro(root) {
+    const hasSave = loadFromStorage();
+    root.innerHTML = `
+      <div class="space-y-6 fade-in">
+        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 sm:p-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-semibold">
+            职业人生体验 · 心理学专业分支
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">《如果我学了心理学》</h1>
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+            心理学不是“读心术”，也不等于毕业就能开咨询室。从 16 岁选科、家庭经济与留学硬件、督导与个人体验成本，到大厂用研、医院治疗师、学校心理老师、特教康复与伦理危机——体验你每一步真实的选择。
+          </p>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-3.5 text-xs text-stone-600 leading-relaxed">
+            <strong>说明：</strong>本游戏参考真实心理学课程与行业准入规则，人物、家庭条件、薪资与个案经历经过简化与虚构，不用于预测升学或就业结果。
+          </div>
+          ${hasSave ? `
+            <div class="pt-1">
+              <button id="btn-continue-save" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition shadow-sm">
+                继续上次进度（${CHARACTERS[appState.state.character]?.name || ''} · ${appState.state.age}岁）
+              </button>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-base font-bold text-stone-800 px-1">选择人物与家庭条件，开始 16 岁的人生</h2>
+          <div class="grid grid-cols-1 gap-3.5">
+            ${Object.values(CHARACTERS).map(c => `
+              <button type="button" data-select-char="${c.id}" class="choice-btn w-full text-left bg-white rounded-2xl border border-stone-200 p-5 hover:border-teal-500 hover:bg-teal-50 flex items-start gap-4 cursor-pointer">
+                ${getAvatarSvg(c.id)}
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-bold text-stone-900">${c.name}</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-medium">${c.familyLabel}</span>
+                  </div>
+                  <p class="text-sm font-medium text-stone-700">${c.tagline}</p>
+                  <p class="text-xs text-stone-500 leading-relaxed">${c.hardware}</p>
+                  <div class="pt-1">
+                    <span class="inline-block text-xs px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-100">${c.trait}</span>
+                  </div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const contBtn = document.getElementById('btn-continue-save');
+    if (contBtn) {
+      contBtn.addEventListener('click', () => { appState.started = true; render(); });
+    }
+    root.querySelectorAll('button[data-select-char]').forEach(btn => {
+      btn.addEventListener('click', () => startNewGame(btn.getAttribute('data-select-char')));
+    });
+  }
+
+  function startNewGame(charId) {
+    const fresh = createInitialState();
+    fresh.character = charId;
+    fresh.age = 16;
+    fresh.stage = '16岁 · 高一';
+    addLog(fresh, '起点', `${CHARACTERS[charId].name}（${CHARACTERS[charId].familyLabel}）`);
+    appState = { started: true, currentNodeId: 'S1', state: fresh, pendingResult: null, history: [] };
+    saveToStorage();
+    render();
+  }
+
+  function handleChoice(choice) {
+    const currentNode = NODES[appState.currentNodeId];
+    appState.history.push({
+      nodeId: appState.currentNodeId,
+      nodeTitle: currentNode.title,
+      stateSnapshot: cloneState(appState.state),
+      choiceText: choice.text
+    });
+    const nextState = cloneState(appState.state);
+    if (choice.effect) choice.effect(nextState);
+    const resultText = typeof choice.resultText === 'function' ? choice.resultText(nextState) : choice.resultText;
+    const nextNodeId = typeof choice.nextNode === 'function' ? choice.nextNode(nextState) : choice.nextNode;
+
+    appState.state = nextState;
+    appState.pendingResult = { choiceText: choice.text, resultText, nextNodeId };
+    saveToStorage();
+    render();
+  }
+
+  function renderResultStep(root) {
+    const res = appState.pendingResult;
+    root.innerHTML = `
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 sm:p-8 space-y-5 fade-in">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">选择结果</div>
+        <div class="text-xs text-stone-500">你的决定：${res.choiceText}</div>
+        <p class="text-base sm:text-lg font-medium text-stone-800 leading-relaxed">${res.resultText}</p>
+        <div class="pt-2">
+          <button id="btn-next-step" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition shadow-sm">继续 →</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('btn-next-step').addEventListener('click', () => {
+      appState.currentNodeId = res.nextNodeId;
+      appState.pendingResult = null;
+      saveToStorage();
+      render();
+    });
+  }
+
+  function renderEndingCard(root, ending) {
+    const s = appState.state;
+    const char = CHARACTERS[s.character];
+    root.innerHTML = `
+      <div class="bg-white rounded-2xl shadow-md border-2 border-teal-200 overflow-hidden fade-in">
+        <div class="bg-gradient-to-r px-6 py-6 text-white space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-teal-200">人生结局卡 · ${s.age}岁</div>
+          <h2 class="text-2xl font-extrabold">${ending.title}</h2>
+          <p class="text-sm text-teal-100 leading-relaxed">${ending.summary}</p>
+        </div>
+        <div class="p-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-xs text-stone-400">人物、年龄与学历</div>
+              <div class="font-semibold text-stone-800 mt-0.5">${char.name}（${char.familyLabel}）· ${s.age}岁 · ${s.degree}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-xs text-stone-400">毕业院校</div>
+              <div class="font-semibold text-stone-800 mt-0.5">${s.university || '未进入心理学院'}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-xs text-stone-400">当前职业与单位</div>
+              <div class="font-semibold text-stone-800 mt-0.5">${s.role || '阶段转向'}${s.company ? ` @ ${s.company}` : ''}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-xs text-stone-400">生活城市</div>
+              <div class="font-semibold text-stone-800 mt-0.5">${s.city}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 sm:col-span-2">
+              <div class="text-xs text-stone-400">当前合同待遇或收入状态（游戏模拟）</div>
+              <div class="font-semibold text-stone-800 mt-0.5">${s.contract || '尚未进入职场或处于升学/转向阶段'}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-stone-500 uppercase tracking-wider">时间轴与关键经历</div>
+            <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+              ${s.logs.map(l => `
+                <div class="flex items-start gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-medium shrink-0">${l.label}</span>
+                  <span class="text-stone-700 py-0.5">${l.detail}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2 border-t border-stone-100">
+            <button id="btn-end-fork" type="button" class="flex-1 px-4 py-2.5 rounded-xl border border-teal-200 bg-teal-50 text-teal-700 text-sm font-semibold hover:bg-teal-100 transition">回到关键选择</button>
+            <button id="btn-end-restart" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-stone-900 text-white text-sm font-semibold hover:bg-stone-800 transition">换一个家庭重开</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('btn-end-fork').addEventListener('click', () => openHistoryModal(true));
+    document.getElementById('btn-end-restart').addEventListener('click', () => {
+      clearStorage();
+      appState.started = false;
+      appState.pendingResult = null;
+      appState.history = [];
+      appState.state = createInitialState();
+      render();
+    });
+  }
+
+  function updateHud() {
+    const s = appState.state;
+    const c = CHARACTERS[s.character];
+    document.getElementById('hud-char').textContent = `${c.name} · ${s.age}岁`;
+    document.getElementById('hud-stage').textContent = c.familyLabel;
+    document.getElementById('hud-meta').textContent = s.university ? `${s.university} | ${s.city}` : s.city;
+    document.getElementById('btn-undo').disabled = appState.history.length === 0 && !appState.pendingResult;
+  }
+
+  function openHistoryModal(jumpMode) {
+    const modal = document.getElementById('modal-overlay');
+    const title = document.getElementById('modal-title');
+    const body = document.getElementById('modal-body');
+    title.textContent = jumpMode ? '回到关键选择（将重置其后的年龄与经历）' : '我的经历与时间轴回溯';
+
+    body.innerHTML = appState.history.length === 0
+      ? '<div class="text-stone-400 text-xs">暂无历史决策记录。</div>'
+      : `<div class="space-y-2">
+          ${appState.history.map((h, i) => `
+            <div class="p-3 rounded-xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-teal-700">${h.nodeTitle}</div>
+                <div class="text-xs text-stone-600 truncate mt-0.5">曾选：${h.choiceText}</div>
+              </div>
+              <button type="button" data-jump-idx="${i}" class="px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-medium text-stone-700 hover:border-teal-500 shrink-0">回到这里</button>
+            </div>
+          `).join('')}
+        </div>`;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    body.querySelectorAll('button[data-jump-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        jumpToHistory(Number(btn.getAttribute('data-jump-idx')));
+        closeHistoryModal();
+      });
+    });
+  }
+
+  function closeHistoryModal() {
+    const modal = document.getElementById('modal-overlay');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function jumpToHistory(index) {
+    const entry = appState.history[index];
+    if (!entry) return;
+    appState.currentNodeId = entry.nodeId;
+    appState.state = cloneState(entry.stateSnapshot);
+    appState.pendingResult = null;
+    appState.history = appState.history.slice(0, index);
+    saveToStorage();
+    render();
+  }
+
+  function goBackOneStep() {
+    if (appState.pendingResult) {
+      const last = appState.history.pop();
+      if (last) {
+        appState.currentNodeId = last.nodeId;
+        appState.state = cloneState(last.stateSnapshot);
+      }
+      appState.pendingResult = null;
+      saveToStorage();
+      render();
+      return;
+    }
+    if (appState.history.length > 0) jumpToHistory(appState.history.length - 1);
+  }
+
+  function showConfirm(title, msg, onOk) {
+    const overlay = document.getElementById('confirm-overlay');
+    document.getElementById('confirm-title').textContent = title;
+    document.getElementById('confirm-msg').textContent = msg;
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    const okBtn = document.getElementById('confirm-ok');
+    const cancelBtn = document.getElementById('confirm-cancel');
+    const cleanup = () => {
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+    };
+    cancelBtn.onclick = cleanup;
+    okBtn.onclick = () => { cleanup(); onOk(); };
+  }
+
+  document.getElementById('btn-history').addEventListener('click', () => openHistoryModal(false));
+  document.getElementById('btn-undo').addEventListener('click', goBackOneStep);
+  document.getElementById('btn-restart').addEventListener('click', () => {
+    showConfirm('重新开始', '确定要结束当前人生进度，返回人物与家庭选择吗？', () => {
+      clearStorage();
+      appState.started = false;
+      appState.pendingResult = null;
+      appState.history = [];
+      appState.state = createInitialState();
+      render();
+    });
+  });
+  document.getElementById('modal-close').addEventListener('click', closeHistoryModal);
+  document.getElementById('modal-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modal-overlay') closeHistoryModal();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
